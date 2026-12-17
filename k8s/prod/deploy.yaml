@@ -16,6 +16,8 @@ spec:
     spec:
       backoffLimit: 3
       activeDeadlineSeconds: 300
+      # A failed Job keeps KubeJobFailed firing until it is deleted, so delete it after 24 h.
+      ttlSecondsAfterFinished: 86400
       template:
         metadata:
           namespace: cloudflare-dns-updater-prod
